@@ -33,7 +33,7 @@ flowchart TD
 
 ```
 
-## 4. US-04: UK Regulated Complaint Detection & Mandatory Human Escalation
+## 4. UK Regulated Complaint Detection & Mandatory Human Escalation
 
 * **Story:** *As a* Complaints & Compliance Manager, *I want* any call or chat tagged with `IVR_Intent__c = "Complaint_Escalation"` or exhibiting dissatisfaction/financial-loss language during Agentforce triage to bypass AI deflection and route to `UK_Complaints_Resolution_Queue`, *so that* UK FCA DISP logging, root-cause tracking, and redress rules are strictly enforced.
 * **Acceptance Criteria:**
@@ -48,7 +48,7 @@ flowchart TD
 
 * **Zero Raw PII Persisted:** Raw voice PINs and full card numbers remain inside Genesys; Salesforce stores only a boolean verification flag (`Genesys_IVR_Verified__c`) and tokenised `conversation_token`.
 * **Least-Privilege Access:** Experience Cloud Guest User (`SF Portfolio Profile`) is restricted strictly to `Run Flows` and `Case` creation without read access to internal CRM records.
-* **BA & Governance Artefact Pack:** See [`docs/ba-governance-pack.md`](https://www.google.com/search?q=docs/ba-governance-pack.md) for the As-Is/To-Be Mermaid process map, Gherkin acceptance criteria (Support, Complaints & Fallback), Requirements Traceability Matrix (RTM), and pre-release data reconciliation rules.
+* **BA & Governance Artefact Pack:** See [`docs/ba-governance-pack.md`](https://github.com/karthic180/salesforce-genesys-agentforce/blob/d44d64c06d053672330733a33354b6bafb911e4d/docs/ba-governance-pack.md) for the As-Is/To-Be Mermaid process map, Gherkin acceptance criteria (Support, Complaints & Fallback), Requirements Traceability Matrix (RTM), and pre-release data reconciliation rules.
 * **FCA Complaints Non-Deflection Guardrail:** Agentforce is strictly prohibited from closing, resolving, or offering financial redress on formal complaints; any complaint intent or distress signal triggers deterministic Flow routing to `UK_Complaints_Resolution_Queue`.
 * **UAT Reconciliation Summary:** Reconciled sandbox `Case`, `conversation_token`, queue-assignment, and milestone-stamp exports against expected test-matrix outcomes before sign-off—resolving picklist mapping mismatches, duplicate test submissions, and stale knowledge references prior to demo freeze.
 
