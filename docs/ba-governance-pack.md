@@ -4,7 +4,7 @@
 
 **Repository:** [karthic180/salesforce-genesys-agentforce](https://github.com/karthic180/salesforce-genesys-agentforce)
 
-**Live Simulator:** [Experience Cloud Demo (`/sf/`)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)
+**Live Simulator:** [Experience Cloud Demo ](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)
 
 **Scope & Benchmark Caveat:** This artefact pack documents the functional requirements, governance guardrails, and UAT verification model for the UK retail financial support reference architecture. Sandbox figures (60–90s ID&V saving, 15-minute urgent milestone) represent target design benchmarks; live production outcomes referenced in portfolio summaries reflect measured Service Cloud operational improvements.
 
