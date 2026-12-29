@@ -28,6 +28,18 @@ End-to-end Salesforce Service Cloud and Experience Cloud solution demonstrating 
 
 ---
 
-### 3. Security & UK GDPR Guardrails
-* **Zero Raw PII Persisted:** Raw voice PINs and full card numbers remain inside Genesys; Salesforce stores only a boolean verification flag (`Genesys_IVR_Verified__c`) and tokenized conversation ID.
-* **Least-Privilege Access:** Experience Cloud Guest User (`SF Portfolio Profile`) is restricted strictly to `Run Flows` and Case creation without read access to internal CRM records.
+### 3. How I Built Access Control, Security & UK GDPR Guardrails
+
+To make the Experience Cloud LWR portal publicly testable without exposing internal CRM data, I implemented a least-privilege security model across the Guest User Profile, Flow execution context, and custom fields:
+
+* **Experience Cloud Guest User Configuration (`SF Portfolio Profile`):**
+  * Activated public site access (`Public can access the site`) on the LWR community so recruiters and hiring managers can test all three journeys without a login screen.
+  * Restricted flow execution at the flow level by enabling **Override default behavior and restrict access to enabled profiles or permission sets**, granting **Enabled Flow Access** strictly to the three portfolio Screen Flows (`UK_Genesys_IVR_Service_Triage`, `Support_Case_Deflection`, and Consumer Duty Triage).
+* **Object & Field-Level Security (FLS) Scoping:**
+  * Configured `SF Portfolio Profile` with **Create** access on `Case` and explicit Read/Edit Field-Level Security solely on the custom intake fields (`Genesys_IVR_Verified__c`, `Genesys_IVR_Intent__c`, `Agentforce_Pre_Call_Summary__c`, and `Deflected_Self_Service__c`).
+  * Left `View All`, `Modify All`, and internal record-browsing permissions disabled so unauthenticated visitors cannot query or view existing Cases, Contacts, or internal Queues.
+* **Safe Guest Context & Queue Decoupling:**
+  * Decoupled direct `OwnerId` Queue assignment from the unauthenticated Guest User `Create Records` path to prevent cross-reference sharing faults (`INVALID_CROSS_REFERENCE_KEY`) during public portal submissions, while routing internal Service Console cases into `UK_Fraud_Urgent_Queue` via Omni-Channel (`P1` Routing Configuration, `Most Available` model).
+* **UK GDPR & Zero Raw PII Persistence:**
+  * Designed the Genesys IVR data model so raw voice PINs and full card numbers never enter Salesforce—persisting only a boolean authentication flag (`Genesys_IVR_Verified__c`) and tokenized call intent.
+
