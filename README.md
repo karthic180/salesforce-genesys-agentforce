@@ -18,13 +18,13 @@ End-to-end Salesforce Service Cloud and Experience Cloud solution demonstrating 
 ### 2. Visual Walkthrough & Architecture
 
 #### Automated Triage Flow (`UK_Genesys_IVR_Service_Triage`)
-![Flow Builder](https://github.com)
+![Flow Builder](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/sf%20flow.png)
 
 #### Public Experience Cloud Simulator (LWR)
-![Experience Cloud Live Demo](https://github.com)
+![Experience Cloud Live Demo](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/main.png)
 
 #### Service Console & Omni-Channel Routing
-![Service Console](https://github.com)
+![Service Console](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/sf%20imon.png)
 
 ---
 
