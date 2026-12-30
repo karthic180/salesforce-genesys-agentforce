@@ -25,7 +25,7 @@
 ---
 ## Screenshots
 
-### 1. Menu
+### 1. Menu ( After IVR Demo Selected)
 ![Menu](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/options%202.png)
 *Customer intake portal menu featuring intent selection, verification checkboxes, and the FCA Consumer Duty Vulnerable Customer toggle.*
 
