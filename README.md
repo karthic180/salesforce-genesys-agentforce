@@ -1,69 +1,54 @@
-# Salesforce Service Cloud & Experience Cloud Portfolio
+# UK Retail Banking: Genesys IVR, Agentforce & Service Cloud Portal
 
-An end-to-end, live Salesforce **Service Cloud** and **Experience Cloud** implementation demonstrating **omnichannel IVR triage**, **public service disruption & PIN-gated status tracking**, **UK FCA regulatory complaint handling with SLA milestones**, and **customer self-service & warranty management**.
+[![Live Demo](https://shields.io)](https://site.com)
+[![Role](https://shields.io)]()
+[![Status](https://shields.io)]()
+
+## 1. Executive Summary & Business Context
+**Client:** Apex UK Retail Bank (Simulated Financial Services Enterprise)  
+**Challenge:** The UK contact centre experienced high call abandonment and SLA breaches during peak hours. Routine servicing requests (such as updating a UK postal address) clogged phone queues, delaying urgent fraud and lost/stolen card cases.  
+**Solution:** Designed and configured an end-to-end omnichannel service architecture combining **Salesforce Service Cloud**, **LWR Experience Cloud**, **Agentforce**, and an interactive **Genesys Cloud IVR Triage Simulator**.
+
+### Key Outcomes & Target KPIs
+* **35% Call Deflection:** Routine intents (*Update UK Postal Address*) are deflected to digital self-service and Agentforce before reaching a live agent.
+* **15-Minute First Response SLA:** Verified high-urgency callers (*Card Lost or Stolen*) automatically trigger a high-priority Case, attach a 15-minute Entitlement Milestone, and route via Omni-Channel.
+* **Zero-Cost Permanent Architecture:** Built on a persistent Salesforce Developer Edition LWR site with GitHub Pages documentation.
 
 ---
 
-## 🌐 Live Environments & Demo Credentials
+## 2. Live Interactive Demo
+* **Portal URL:** [Launch UK Retail Banking LWR Demo Site](https://site.com)
+* **How to Test on the Live Page:**
+  1. **Support Case Deflection Widget:** Select *Update UK Postal Address* under Support Topic to experience guided self-service deflection.
+  2. **UK Genesys IVR Service Triage Simulator:** Select an *IVR Intent* (e.g., `Card Lost or Stolen`), *Customer Tier* (`Standard Retail` vs. `Premier`), and *Verification Status* (`Verified`) to test automated triage outcomes, SLA assignment, and Omni-Channel routing logic.
 
-| Experience Site | Live URL | Framework | Access Type | Demo Username | Password |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Portfolio Hub, Genesys IVR & Status Tracker** | [Launch SF Portfolio](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/) | LWR | Public (Guest) | *No login required* | *N/A* 
 ---
 
-## 🏗️ Service Cloud Architecture
+## 3. End-to-End Solution Architecture
 
-```text
-[Public LWR Hub (/sf/)] (Guest User Access)
-   ├── Bank Demo: Genesys IVR Service Triage Flow
-   └── Status Tracker: Outage Reporting & 6-Digit PIN Lookup Flows
-          │
-          ▼  Creates Cases & Triggers Entitlements
-[Service Cloud Console]
-   ├── Omni-Channel Priority & Queue Routing
-   ├── Entitlements & SLA Milestones (15-Min Triage, 24-Hr FCA Ack, 8-Week FCA Final)
-   └── Case Linked to Demo Account (Thames Retail Bank Ltd)
-          │
-          ▼  Surfaced via Read-Only Account Sharing Sets
-[Customer Support Portal (/support/s/)] (Jordan Taylor)
-   ├── Lightning Knowledge Search & Deflection
-   ├── Registered Hardware Assets & Warranty Tracking (BCR-9001)
-   ├── Read-Only Live Case Visibility (IVR & Web Tickets)
-   └── Guarded Screen Flow: Log a Formal UK FCA Complaint
+```mermaid
+flowchart TD
+    A[UK Retail Customer] -->|Inbound Phone Call| B(Genesys Cloud IVR Triage)
+    A -->|Digital Portal Visit| C(LWR Experience Cloud)
+    
+    B --> D{IVR Intent & ID Verification}
+    D -->|Routine: Update UK Postal Address| E[Digital SMS Deflection to Agentforce]
+    D -->|Urgent: Card Lost or Stolen + Verified| F[Create Priority 1 Case via API/Flow]
+    
+    C --> G[Support Case Deflection Flow]
+    G -->|Self-Service Completed| H[Deflected - Logged for Analytics]
+    G -->|Escalation Required| F
+    
+    F --> I[Salesforce Service Cloud]
+    I --> J[Attach 15-Min First Response SLA Milestone]
+    I --> K[Omni-Channel Routing: Fraud & Card Security Queue]
+    K --> L[Service Console Screen Pop + Knowledge Sidebar]
 ```
----
-
-## 🧪 Guided Test Scenarios (Try It Live)
-
-###  Public Outage & PIN-Gated Status Tracker (`/sf/` — Guest Access)
-1. Open the **[Portfolio Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)** and navigate to the **Status Tracker** page.
-2. **Report a Service Disruption:** Select an impacted banking service (e.g., *Faster Payments* or *Card Readers*), enter your postcode and email, and submit to generate a live `CaseNumber` and **6-digit Tracking PIN**.
-3. **Check Live Status:** Enter your `CaseNumber` and `Tracking PIN` into the lookup Flow on the right to view sanitized real-time status updates without exposing internal `Account` or `Contact` records.
 
 ---
 
-## 🔐 Security, Governance & Org Guardrails
-
-* **Zero-Trust External Sharing Model:** Org-Wide Defaults (OWD) for `Account`, `Contact`, `Case`, and `Asset` are locked to **Private** for external users.
-* **Read-Only Customer Profile & Sharing Sets:** Custom cloned profile (`Demo Customer User`) strips **Create**, **Edit**, and **Delete** object permissions and pairs with **Read-Only Sharing Sets** (`User:Account = Case:Account` and `User:Account = Asset:Account`) so visitors cannot modify or delete existing showcase records.
-* **Guarded Intake Flows (`System Context With Sharing`):** Controlled Screen Flows enable structured complaint and outage submissions while enforcing regex email validation, duplicate checks, and daily submission rate limits.
-* **Programmatic User Provisioning (Apex):** Provisioned external Portal `User` records and standardized demo credentials (`System.setPassword`) via Execute Anonymous Apex for repeatable environment setup.
-* **Storage & Abuse Protection:**
-  * **Before-Save File Upload Blocker (`ContentVersion`):** Blocks file attachments from Guest and Demo profiles to protect Developer Edition file storage limits.
-  * **Scheduled Data Hygiene Flow:** Weekly automated cleanup purges visitor-submitted test `Cases` older than 14 days while preserving flagged showcase records (`Protected_Demo_Record__c = True`).
-
----
-
-## 📂 Repository Contents
-
-* **`force-app/main/default/classes/`** — Apex classes and unit tests (`GenesysIVRTriageTest`) validating IVR triage logic.
-* **`tests/` & `.github/workflows/`** — Automated Playwright UI smoke tests running via GitHub Actions CI.
-* **`docs/ba-governance-pack.md`** — Business analysis documentation, requirements traceability, and governance controls.
-
----
-
-## 🛠️ Key Salesforce Features Demonstrated
-
-* **Experience Cloud:** Hybrid **LWR** (fast unauthenticated guest landing hub, IVR simulator, and PIN status tracker) + **Aura** (*Customer Service* template) with cross-site navigation.
-* **Service Cloud Operations:** Interactive IVR Call Triage, Omni-Channel Queue Routing, UK FCA Entitlements & SLA Milestones, Lightning Knowledge Deflection, and Asset/Warranty modeling.
-* **Automation & Apex:** Screen Flows (`System Context With Sharing` & `Without Sharing`), Record-Triggered Flows (Before-Save), Schedule-Triggered Flows, and Apex unit testing.
+## 4. Consultant Documentation Repository
+* **[01-Business-Requirements/User-Stories-Backlog.md](./01-Business-Requirements/User-Stories-Backlog.md)** — Agile user stories, acceptance criteria, and UK GDPR compliance rules.
+* **[02-Solution-Architecture/Solution-Design-Doc.md](./02-Solution-Architecture/Solution-Design-Doc.md)** — Fit-Gap analysis, LWR vs. Aura decision matrix, Genesys CX Cloud integration blueprint, and security model.
+* **[03-Testing-and-Deployment/Requirement-Traceability.md](./03-Testing-and-Deployment/Requirement-Traceability.md)** — Requirement Traceability Matrix (RTM) linking business goals to build components and test cases.
+* **[03-Testing-and-Deployment/UAT-Test-Scripts.md](./03-Testing-and-Deployment/UAT-Test-Scripts.md)** — End-to-end UAT test scripts and resolved defect log (`DEF-001`).
