@@ -6,13 +6,13 @@ An end-to-end, live Salesforce Experience Cloud implementation demonstrating **S
 
 ## 🌐 Live Environments & Demo Credentials
 
-> **Note:** When switching between `/support` and `/partner` in the same browser session, please click **Logout** in the top-right user menu first (or use a separate Incognito window) so Salesforce clears the active portal session.
+> **Note:** When switching between `/support/s/` and `/partner/s/` in the same browser session, please click **Logout** in the top-right user menu first (or use a separate Incognito window) so Salesforce clears the active portal session.
 
-| Experience Site | Framework | Access Type | Demo Username | Password |
-| :--- | :--- | :--- | :--- | :--- |
-| **Portfolio Hub & Genesys IVR Simulator** (`/[root]`) | LWR | Public (Guest) | *No login required* | *N/A* |
-| **Customer Support & Warranty Portal** (`/support`) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
-| **B2B Partner Deal Portal** (`/partner`) | Aura (*Partner Central*) | Authenticated | `alex.partner@ukdemo.portfolio` | `Portfolio2026!` |
+| Experience Site | Live URL | Framework | Access Type | Demo Username | Password |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Portfolio Hub & Genesys IVR Simulator** | [Launch SF Portfolio](https://site.com) | LWR | Public (Guest) | *No login required* | *N/A* |
+| **Customer Support & Warranty Portal** | [Launch Support Hub](https://site.com) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
+| **B2B Partner Deal Portal** | [Launch Partner Portal](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/partner/s/) | Aura (*Partner Central*) | Authenticated | `alex.partner@ukdemo.portfolio` | `Portfolio2026!` |
 
 ---
 
@@ -25,12 +25,12 @@ An end-to-end, live Salesforce Experience Cloud implementation demonstrating **S
 [Service Cloud Console: Omni-Channel & SLA Milestones]
        │
        ▼  Surfaced via Account Sharing Sets
-[Customer Support Portal (/support)] (Jordan Taylor)
+[Customer Support Portal (/support/s/)] (Jordan Taylor)
    ├── Lightning Knowledge Search & Deflection
    ├── Registered Hardware Assets & Warranty Tracking
    └── Real-Time Case Tracking & Updates
 
-[B2B Partner Portal (/partner)] (Alex Partner)
+[B2B Partner Portal (/partner/s/)] (Alex Partner)
        │
        ▼  Screen Flow: Partner Register Deal
 [Record-Triggered Flow: Channel Conflict Detection]
@@ -38,20 +38,18 @@ An end-to-end, live Salesforce Experience Cloud implementation demonstrating **S
    └── No Match Found                 ──► Auto-Approve + Retain Partner Ownership
 ```
 
-
-
 ---
 
 ## 🧪 Guided Test Scenarios (Try It Live)
 
-### 1. Service Cloud Loop: IVR Triage → Customer Portal (`/support`)
-1. Open the **Portfolio Hub** and navigate to **Bank Demo**.
+### 1. Service Cloud Loop: IVR Triage → Customer Portal (`/support/s/`)
+1. Open the **[Portfolio Hub](https://site.com)** and navigate to **Bank Demo**.
 2. Run the **Interactive Genesys IVR + Service Cloud Triage Simulator** as an unauthenticated guest to generate a live support ticket.
-3. Click **Support** (or visit `/support`) and sign in as **`jordan.customer@ukdemo.portfolio`** (`Portfolio2026!`).
+3. Open the **[Customer Support Portal](https://site.com)** and sign in as **`jordan.customer@ukdemo.portfolio`** (`Portfolio2026!`).
 4. Verify that the newly created **Genesys IVR Case** and the account's registered hardware warranty (**Business Banking Card Reader — `BCR-9001`**) appear immediately via **Account Sharing Sets**, alongside searchable **Lightning Knowledge** articles.
 
-### 2. Sales Cloud Loop: Deal Registration & Channel Conflict (`/partner`)
-1. Open `/partner` and sign in as **`alex.partner@ukdemo.portfolio`** (`Portfolio2026!`).
+### 2. Sales Cloud Loop: Deal Registration & Channel Conflict (`/partner/s/`)
+1. Open the **[B2B Partner Portal](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/partner/s/)** and sign in as **`alex.partner@ukdemo.portfolio`** (`Portfolio2026!`).
 2. **Test Auto-Approval:** Submit a new deal in the **Register a Deal** Screen Flow for **`Croydon Logistics Ltd`** (or any new company). The Record-Triggered Flow verifies no active Opportunity exists, marks `Deal_Status__c = Approved`, and keeps the Lead in Alex's **Lead Inbox**.
 3. **Test Channel Conflict Routing:** Submit a deal for **`Acme UK Financial`**. Because an open Opportunity already exists internally, the Flow flags `Deal_Status__c = Conflict - Under Review` and automatically reassigns ownership to the internal **Channel Conflict Queue**.
 
