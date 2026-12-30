@@ -23,6 +23,21 @@
   4. **Unverified Caller Security Hold (Priority 2):** Leave `Verified` unchecked → Blocks automated account changes and routes to *UK General Servicing / ID&V Hold Queue* for step-up KBA checks.
 
 ---
+## Screenshots
+
+### 1. Menu
+![Menu](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/options%202.png)
+*Customer intake portal menu featuring intent selection, verification checkboxes, and the FCA Consumer Duty Vulnerable Customer toggle.*
+
+### 2. Flow
+![Flow](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/flow2.png)
+*Salesforce Flow decision logic evaluating customer vulnerability, verification status, and intent priority to determine routing.*
+
+### 3. Results
+![Results](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/result.png)
+*Triage execution output displaying the assigned queue, SLA target, Case priority, and Agentforce next-step instructions.*
+
+---
 
 ##  Technical & Architectural Highlights
 * **Dynamic Single-Screen Flow Architecture:** Consolidated 4 distinct triage branches into a single variable-driven outcome screen (`Dynamic Triage Result Screen`) populated via branch `Assignment` elements (`varRoutingOutcome`, `varSLATarget`, `varAgentforceBrief`), eliminating UI duplication and simplifying maintenance.
