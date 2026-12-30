@@ -8,9 +8,7 @@ An end-to-end, live Salesforce **Service Cloud** and **Experience Cloud** implem
 
 | Experience Site | Live URL | Framework | Access Type | Demo Username | Password |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Portfolio Hub, Genesys IVR & Status Tracker** | [Launch SF Portfolio](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/) | LWR | Public (Guest) | *No login required* | *N/A* |
-| **Customer Support, Warranty & FCA Complaint Portal** | [Launch Support Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/support/s/) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
-
+| **Portfolio Hub, Genesys IVR & Status Tracker** | [Launch SF Portfolio](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/) | LWR | Public (Guest) | *No login required* | *N/A* 
 ---
 
 ## 🏗️ Service Cloud Architecture
@@ -53,7 +51,6 @@ An end-to-end, live Salesforce **Service Cloud** and **Experience Cloud** implem
 
 ### 2. IVR Triage → Read-Only Customer Portal (`/support/s/`)
 1. Navigate to **Bank Demo** on the **[Portfolio Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)** and run the **Interactive Genesys IVR + Service Cloud Triage Simulator** as a guest.
-2. Open the **[Customer Support Portal](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/support/s/)** and sign in as **`jordan.customer@ukdemo.portfolio`** (`Portfolio2026!`).
 3. Verify that the newly created **Genesys IVR Case** and registered hardware warranty (**Business Banking Card Reader — `BCR-9001`**) appear immediately via **Read-Only Account Sharing Sets**, alongside searchable **Lightning Knowledge** articles.
 
 ### 3. UK FCA Regulatory Complaint & SLA Workflow (`/support/s/`)
