@@ -1,55 +1,76 @@
-## 1. Business Problem & Solution
+# Salesforce Sales & Service Cloud Multi-Portal Portfolio
 
-* **The Challenge:** In high-volume UK retail financial services, agents spend a benchmark 60–90 seconds re-verifying callers already authenticated in the IVR, urgent lost/stolen card calls risk missing strict response SLAs, and formal customer complaints require mandatory UK FCA DISP logging, root-cause categorisation, and non-deflection to human specialists.
-* **The Solution:**
-  1. **Genesys IVR Context Capture:** Ingests `Genesys_IVR_Verified__c`, `conversation_token`, `IVR Intent` (including `Complaint_Escalation`), and `Customer Tier` onto the Salesforce `Case`.
-  2. **Deterministic Triage & Complaints Flow (`UK_Genesys_IVR_Service_Triage`):** Routes verified urgent fraud cases (`P1`) to `UK_Fraud_Urgent_Queue`, routes formal complaints or regulatory distress signals (`FCA_Complaint`) to `UK_Complaints_Resolution_Queue` with a mandatory 3-day Summary Resolution Communication (SRC) / 8-week final response milestone, and directs routine inquiries to Agentforce.
-  3. **Agentforce Guardrails & Pre-Call Briefs:** Resolves routine balance/policy queries strictly from UK `Knowledge__kav` articles, detects unflagged complaint language mid-chat to trigger immediate human handoff, and generates a structured Pre-Call Brief in the 3-column Service Console.
+An end-to-end, live Salesforce Experience Cloud implementation demonstrating **Service Cloud omnichannel triage**, **customer self-service & warranty management**, and **Sales Cloud B2B partner deal registration** within a single unified architecture.
 
-## 2. Payload Contract, Data Classification & Failure Fallbacks
+---
 
-| Payload Field / Signal | Type / Target | Classification | Purpose & Failure Fallback |
-| :--- | :--- | :--- | :--- |
-| `Genesys_IVR_Verified__c` | Boolean (`Case`) | Internal / Pseudonymised | Records whether IVR authentication passed. If missing or `false`, enforce manual agent re-verification and block `P1` fast-track bypass. |
-| `conversation_token` | String / External ID | Pseudonymised | Tokenised Genesys interaction reference; raw voice PINs and card numbers never enter Salesforce. On webhook timeout or null token, log fault and fall back to manual `Case` correlation. |
-| `IVR Intent` | Picklist / String | Internal | Drives `UK_Genesys_IVR_Service_Triage` branching (`Lost_Stolen_Card`, `Complaint_Escalation`, `Balance_Query`, `General`). On unknown or malformed intent, route to standard Omni-Channel queue for human triage. |
-| `AI_Complaint_Signal__c` | Boolean / Confidence | Internal | Flags expressions of dissatisfaction or financial loss detected by Agentforce. Immediately disables autonomous deflection and routes to `UK_Complaints_Resolution_Queue`. |
-| `Customer Tier` | Picklist / String | Internal | Informs entitlement and queue weighting. On missing value, default to standard tier; AI is never permitted to mutate account entitlements or issue redress. |
+## 🌐 Live Environments & Demo Credentials
 
-## 3. AI Support & Regulated Complaints Flow (UK FCA DISP Guardrails)
+> **Note:** When switching between `/support` and `/partner` in the same browser session, please click **Logout** in the top-right user menu first (or use a separate Incognito window) so Salesforce clears the active portal session.
 
-```mermaid
-flowchart TD
-    IN[Inbound Voice / Chat + IVR Payload] --> CHK1{IVR Verified & Token Valid?}
-    CHK1 -- No --> Q_IDV[Route: Standard Verification Queue + Manual ID&V Alert]
-    CHK1 -- Yes --> CHK2{Intent = Urgent Fraud?}
-    CHK2 -- Yes --> Q_FRD[Route: UK_Fraud_Urgent_Queue - P1 + 15m Milestone]
-    CHK2 -- No --> CHK3{Intent = Complaint OR Distress Detected?}
-    CHK3 -- Yes --> Q_CMP[Route: UK_Complaints_Resolution_Queue + FCA DISP Milestone]
-    CHK3 -- No --> AF[Agentforce KCS Grounded Triage]
-    AF --> AF_CHK{Complaint Language / Low Confidence / Account Mutation?}
-    AF_CHK -- Yes --> BRIEF[Generate Pre-Call Brief & Escalate to Omni-Channel]
-    AF_CHK -- No --> DEF[Deliver Grounded Answer & Auto-Log Deflected Case]
+| Experience Site | Framework | Access Type | Demo Username | Password |
+| :--- | :--- | :--- | :--- | :--- |
+| **Portfolio Hub & Genesys IVR Simulator** (`/[root]`) | LWR | Public (Guest) | *No login required* | *N/A* |
+| **Customer Support & Warranty Portal** (`/support`) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
+| **B2B Partner Deal Portal** (`/partner`) | Aura (*Partner Central*) | Authenticated | `alex.partner@ukdemo.portfolio` | `Portfolio2026!` |
 
+---
+
+## 🏗️ Solution Architecture
+
+```text
+[Public LWR Hub: Genesys IVR Simulator] (Guest User)
+       │
+       ▼  Creates Case (Linked to Thames Retail Bank Ltd)
+[Service Cloud Console: Omni-Channel & SLA Milestones]
+       │
+       ▼  Surfaced via Account Sharing Sets
+[Customer Support Portal (/support)] (Jordan Taylor)
+   ├── Lightning Knowledge Search & Deflection
+   ├── Registered Hardware Assets & Warranty Tracking
+   └── Real-Time Case Tracking & Updates
+
+[B2B Partner Portal (/partner)] (Alex Partner)
+       │
+       ▼  Screen Flow: Partner Register Deal
+[Record-Triggered Flow: Channel Conflict Detection]
+   ├── Match Found (Open Opportunity) ──► Flag "Conflict" + Route to Channel Conflict Queue
+   └── No Match Found                 ──► Auto-Approve + Retain Partner Ownership
 ```
 
-## 4. UK Regulated Complaint Detection & Mandatory Human Escalation
-
-* **Story:** *As a* Complaints & Compliance Manager, *I want* any call or chat tagged with `IVR_Intent__c = "Complaint_Escalation"` or exhibiting dissatisfaction/financial-loss language during Agentforce triage to bypass AI deflection and route to `UK_Complaints_Resolution_Queue`, *so that* UK FCA DISP logging, root-cause tracking, and redress rules are strictly enforced.
-* **Acceptance Criteria:**
-* **Given** an inbound interaction carries `IVR_Intent__c = "Complaint_Escalation"` OR Agentforce detects complaint/distress phrasing mid-conversation
-* **When** `UK_Genesys_IVR_Service_Triage` or the Agentforce escalation action executes
-* **Then** autonomous resolution is disabled, `Case.Type` is set to `Complaint`, the record routes to `UK_Complaints_Resolution_Queue` with a structured summary brief, and the FCA DISP SLA milestone timer starts immediately.
-* **Governance Rule:** Agentforce must never offer goodwill payments, waive fees, or mark a `Complaint` case as `Closed`.
 
 
+---
 
-## 5. Security, UK GDPR & BA/QA Evidence
+## 🧪 Guided Test Scenarios (Try It Live)
 
-* **Zero Raw PII Persisted:** Raw voice PINs and full card numbers remain inside Genesys; Salesforce stores only a boolean verification flag (`Genesys_IVR_Verified__c`) and tokenised `conversation_token`.
-* **Least-Privilege Access:** Experience Cloud Guest User (`SF Portfolio Profile`) is restricted strictly to `Run Flows` and `Case` creation without read access to internal CRM records.
-* **BA & Governance Artefact Pack:** See [`docs/ba-governance-pack.md`](https://github.com/karthic180/salesforce-genesys-agentforce/blob/d44d64c06d053672330733a33354b6bafb911e4d/docs/ba-governance-pack.md) for the As-Is/To-Be Mermaid process map, Gherkin acceptance criteria (Support, Complaints & Fallback), Requirements Traceability Matrix (RTM), and pre-release data reconciliation rules.
-* **FCA Complaints Non-Deflection Guardrail:** Agentforce is strictly prohibited from closing, resolving, or offering financial redress on formal complaints; any complaint intent or distress signal triggers deterministic Flow routing to `UK_Complaints_Resolution_Queue`.
-* **UAT Reconciliation Summary:** Reconciled sandbox `Case`, `conversation_token`, queue-assignment, and milestone-stamp exports against expected test-matrix outcomes before sign-off—resolving picklist mapping mismatches, duplicate test submissions, and stale knowledge references prior to demo freeze.
+### 1. Service Cloud Loop: IVR Triage → Customer Portal (`/support`)
+1. Open the **Portfolio Hub** and navigate to **Bank Demo**.
+2. Run the **Interactive Genesys IVR + Service Cloud Triage Simulator** as an unauthenticated guest to generate a live support ticket.
+3. Click **Support** (or visit `/support`) and sign in as **`jordan.customer@ukdemo.portfolio`** (`Portfolio2026!`).
+4. Verify that the newly created **Genesys IVR Case** and the account's registered hardware warranty (**Business Banking Card Reader — `BCR-9001`**) appear immediately via **Account Sharing Sets**, alongside searchable **Lightning Knowledge** articles.
 
-```
+### 2. Sales Cloud Loop: Deal Registration & Channel Conflict (`/partner`)
+1. Open `/partner` and sign in as **`alex.partner@ukdemo.portfolio`** (`Portfolio2026!`).
+2. **Test Auto-Approval:** Submit a new deal in the **Register a Deal** Screen Flow for **`Croydon Logistics Ltd`** (or any new company). The Record-Triggered Flow verifies no active Opportunity exists, marks `Deal_Status__c = Approved`, and keeps the Lead in Alex's **Lead Inbox**.
+3. **Test Channel Conflict Routing:** Submit a deal for **`Acme UK Financial`**. Because an open Opportunity already exists internally, the Flow flags `Deal_Status__c = Conflict - Under Review` and automatically reassigns ownership to the internal **Channel Conflict Queue**.
+
+---
+
+## 🔐 Security, Governance & Org Guardrails
+
+* **Zero-Trust External Sharing Model:** Org-Wide Defaults (OWD) for `Account`, `Contact`, `Case`, `Asset`, `Lead`, and `Opportunity` are locked to **Private** for external users.
+* **Programmatic User Provisioning (Apex):** Provisioned external Partner Accounts (`Account.IsPartner = true`), Contacts, Portal `User` records, and standardized demo credentials (`System.setPassword`) via Execute Anonymous Apex for repeatable environment setup.
+* **Least-Privilege Demo Profiles:** Custom cloned profiles (`Demo Customer User` and `Demo Partner User`) strip **Delete** permissions across all objects to protect core showcase records while keeping **Password Never Expires** enabled for seamless recruiter testing.
+* **Storage & Abuse Protection:**
+  * **Before-Save File Upload Blocker (`ContentVersion`):** Blocks file attachments from Guest and Demo profiles to protect Developer Edition file storage limits.
+  * **Scheduled Data Hygiene Flow:** Weekly automated cleanup purges visitor-submitted test records older than 14 days while preserving flagged showcase records (`Protected_Demo_Record__c = True`).
+
+---
+
+## 🛠️ Key Salesforce Features Demonstrated
+
+* **Experience Cloud:** Hybrid **LWR** (unauthenticated high-speed landing page) + **Aura** (*Customer Service* & *Partner Central* templates) with cross-site navigation.
+* **Automation & Apex:** Screen Flows, Record-Triggered Flows (Before-Save & After-Save), Schedule-Triggered Flows, and Apex scripts for external Partner Account/User provisioning and credential management.
+* **Service Cloud:** Case Triage, Entitlements & SLA Milestones, Lightning Knowledge Deflection, and Asset/Warranty modeling.
+* **Sales Cloud:** Partner Account/User provisioning, Lead Routing, Queue Assignment, and automated Duplicate/Conflict Detection.
