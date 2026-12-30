@@ -1,6 +1,6 @@
 # UK Retail Banking: Genesys IVR, Agentforce & Service Cloud Portal
 
-* **[Launch Live Interactive Demo (Zero Login Required)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/portals)**
+* **[Launch Live Interactive Demo (Zero Login Required)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/demo)**
 
 ---
 
