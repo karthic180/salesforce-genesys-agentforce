@@ -31,31 +31,14 @@ An end-to-end, live Salesforce **Service Cloud** and **Experience Cloud** implem
    ├── Read-Only Live Case Visibility (IVR & Web Tickets)
    └── Guarded Screen Flow: Log a Formal UK FCA Complaint
 ```
-
----
-
-## 📸 Screenshots
-
-| Public LWR Hub & Genesys IVR Simulator | Customer Support & Warranty Portal (`/support/s/`) |
-| :---: | :---: |
-| ![LWR Portfolio Hub]([https://github.com](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/home%20page%202.png)) 
-
 ---
 
 ## 🧪 Guided Test Scenarios (Try It Live)
 
-### 1. Public Outage & PIN-Gated Status Tracker (`/sf/` — Guest Access)
+###  Public Outage & PIN-Gated Status Tracker (`/sf/` — Guest Access)
 1. Open the **[Portfolio Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)** and navigate to the **Status Tracker** page.
 2. **Report a Service Disruption:** Select an impacted banking service (e.g., *Faster Payments* or *Card Readers*), enter your postcode and email, and submit to generate a live `CaseNumber` and **6-digit Tracking PIN**.
 3. **Check Live Status:** Enter your `CaseNumber` and `Tracking PIN` into the lookup Flow on the right to view sanitized real-time status updates without exposing internal `Account` or `Contact` records.
-
-### 2. IVR Triage → Read-Only Customer Portal (`/support/s/`)
-1. Navigate to **Bank Demo** on the **[Portfolio Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/)** and run the **Interactive Genesys IVR + Service Cloud Triage Simulator** as a guest.
-3. Verify that the newly created **Genesys IVR Case** and registered hardware warranty (**Business Banking Card Reader — `BCR-9001`**) appear immediately via **Read-Only Account Sharing Sets**, alongside searchable **Lightning Knowledge** articles.
-
-### 3. UK FCA Regulatory Complaint & SLA Workflow (`/support/s/`)
-1. While logged into **[Customer Support Portal](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/support/s/)**, submit a formal complaint via the **Log a Formal FCA Complaint** Screen Flow (selecting a `Complaint_Category__c` and optional `Vulnerable_Customer__c` priority flag).
-2. The Flow resolves the customer's `AccountId` from `$User.ContactId`, creates a high-priority `Formal Complaint` Case, calculates the **8-week (56-day) FCA statutory deadline**, and starts the **24-Hour Acknowledgement** and **8-Week Final Response** SLA milestones.
 
 ---
 
