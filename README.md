@@ -32,7 +32,7 @@
 ![Menu](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/options%202.png)
 *Customer intake portal menu featuring intent selection, verification checkboxes, and the FCA Consumer Duty Vulnerable Customer toggle.*
 
-### 2. Flow Architecture (`UK Genesys IVR Service Triage - V32`)
+### 2. Flow Architecture (`UK Genesys IVR Service Triage`)
 ![Flow](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/flow2.png)
 *4-branch Salesforce Flow decision logic evaluating customer vulnerability, verification status, and intent priority before converging into a single dynamic result screen.*
 
