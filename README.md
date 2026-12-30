@@ -10,8 +10,8 @@ An end-to-end, live Salesforce Experience Cloud implementation demonstrating **S
 
 | Experience Site | Live URL | Framework | Access Type | Demo Username | Password |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Portfolio Hub & Genesys IVR Simulator** | [Launch SF Portfolio](https://site.com) | LWR | Public (Guest) | *No login required* | *N/A* |
-| **Customer Support & Warranty Portal** | [Launch Support Hub](https://site.com) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
+| **Portfolio Hub & Genesys IVR Simulator** | [Launch SF Portfolio](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/) | LWR | Public (Guest) | *No login required* | *N/A* |
+| **Customer Support & Warranty Portal** | [Launch Support Hub](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/support/s/) | Aura (*Customer Service*) | Authenticated | `jordan.customer@ukdemo.portfolio` | `Portfolio2026!` |
 | **B2B Partner Deal Portal** | [Launch Partner Portal](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/partner/s/) | Aura (*Partner Central*) | Authenticated | `alex.partner@ukdemo.portfolio` | `Portfolio2026!` |
 
 ---
