@@ -43,12 +43,12 @@ An end-to-end, live Salesforce Experience Cloud implementation demonstrating **S
 
 | Public LWR Hub & Genesys IVR Simulator | Customer Support & Warranty Portal (`/support/s/`) |
 | :---: | :---: |
-| ![LWR Portfolio Hub](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/home%20page.png)] | ![Customer Support Portal](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/cus.png) |
+| ![LWR Portfolio Hub](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/home%20page%202.png)    ] | ![Customer Support Portal](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/customer2.png) |
 | **B2B Partner Deal Portal (`/partner/s/`)** | **Channel Conflict Flow Architecture** |
-| ![Partner Deal Portal](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/b2b.png) | ![Conflict Check Flow](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/sf%20flow.png) |
+| ![Partner Deal Portal](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/b2b2.png) | ![Conflict Check Flow](https://github.com/karthic180/salesforce-genesys-agentforce/blob/main/sf%20flow.png) |
 
 ---
-## 🧪 Guided Test Scenarios (Try It Live)
+## 🧪 Guided Test Scenarios
 
 ### 1. Service Cloud Loop: IVR Triage → Customer Portal (`/support/s/`)
 1. Open the **[Portfolio Hub](https://site.com)** and navigate to **Bank Demo**.
