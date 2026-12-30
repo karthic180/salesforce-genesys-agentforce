@@ -3,7 +3,6 @@
 
 
 ## Executive Summary & Business Context
-**Client:** Apex UK Retail Bank (Simulated Financial Services Enterprise)  
 **Problem Statement:** The UK contact centre experienced high call abandonment and SLA breaches during peak hours. Routine servicing requests (such as updating a UK postal address) clogged phone queues, delaying urgent lost/stolen card fraud cases—while creating regulatory risks around vulnerable customer handling under **UK FCA Consumer Duty**.  
 **Solution:** Architected and configured an end-to-end omnichannel service prototype combining **Salesforce Service Cloud**, **LWR Experience Cloud**, **Agentforce**, and an interactive **Genesys Cloud IVR Triage Simulator**.
 
