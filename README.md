@@ -1,54 +1,46 @@
 # UK Retail Banking: Genesys IVR, Agentforce & Service Cloud Portal
+* **[Launch Live Demo](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/portals)**
 
-[![Live Demo](https://shields.io)](https://site.com)
-[![Role](https://shields.io)]()
-[![Status](https://shields.io)]()
 
-## 1. Executive Summary & Business Context
+## Executive Summary & Business Context
 **Client:** Apex UK Retail Bank (Simulated Financial Services Enterprise)  
-**Challenge:** The UK contact centre experienced high call abandonment and SLA breaches during peak hours. Routine servicing requests (such as updating a UK postal address) clogged phone queues, delaying urgent fraud and lost/stolen card cases.  
-**Solution:** Designed and configured an end-to-end omnichannel service architecture combining **Salesforce Service Cloud**, **LWR Experience Cloud**, **Agentforce**, and an interactive **Genesys Cloud IVR Triage Simulator**.
+**Problem Statement:** The UK contact centre experienced high call abandonment and SLA breaches during peak hours. Routine servicing requests (such as updating a UK postal address) clogged phone queues, delaying urgent lost/stolen card fraud cases—while creating regulatory risks around vulnerable customer handling under **UK FCA Consumer Duty**.  
+**Solution:** Architected and configured an end-to-end omnichannel service prototype combining **Salesforce Service Cloud**, **LWR Experience Cloud**, **Agentforce**, and an interactive **Genesys Cloud IVR Triage Simulator**.
 
-### Key Outcomes & Target KPIs
-* **35% Call Deflection:** Routine intents (*Update UK Postal Address*) are deflected to digital self-service and Agentforce before reaching a live agent.
-* **15-Minute First Response SLA:** Verified high-urgency callers (*Card Lost or Stolen*) automatically trigger a high-priority Case, attach a 15-minute Entitlement Milestone, and route via Omni-Channel.
-* **Zero-Cost Permanent Architecture:** Built on a persistent Salesforce Developer Edition LWR site with GitHub Pages documentation.
-
----
-
-## 2. Live Interactive Demo
-* **Portal URL:** [Launch UK Retail Banking LWR Demo Site](https://site.com)
-* **How to Test on the Live Page:**
-  1. **Support Case Deflection Widget:** Select *Update UK Postal Address* under Support Topic to experience guided self-service deflection.
-  2. **UK Genesys IVR Service Triage Simulator:** Select an *IVR Intent* (e.g., `Card Lost or Stolen`), *Customer Tier* (`Standard Retail` vs. `Premier`), and *Verification Status* (`Verified`) to test automated triage outcomes, SLA assignment, and Omni-Channel routing logic.
+### Target Business Outcomes & KPIs
+* **35% Call Deflection:** Verified routine servicing intents (*Update UK Postal Address*) deflect to digital self-service and **Agentforce** with zero agent handle time.
+* **15-Minute First Response SLA:** Verified urgent callers (*Card Lost or Stolen*) automatically trigger a Priority 1 Case, attach a 15-minute Entitlement Milestone, and route via **Omni-Channel**.
+* **100% UK FCA Consumer Duty Override:** Callers flagged as **Vulnerable Customers** bypass automated AI/self-service deflection regardless of intent and escalate directly to a Priority 1 Specialist Queue.
 
 ---
 
-## 3. End-to-End Solution Architecture
-
-```mermaid
-flowchart TD
-    A[UK Retail Customer] -->|Inbound Phone Call| B(Genesys Cloud IVR Triage)
-    A -->|Digital Portal Visit| C(LWR Experience Cloud)
-    
-    B --> D{IVR Intent & ID Verification}
-    D -->|Routine: Update UK Postal Address| E[Digital SMS Deflection to Agentforce]
-    D -->|Urgent: Card Lost or Stolen + Verified| F[Create Priority 1 Case via API/Flow]
-    
-    C --> G[Support Case Deflection Flow]
-    G -->|Self-Service Completed| H[Deflected - Logged for Analytics]
-    G -->|Escalation Required| F
-    
-    F --> I[Salesforce Service Cloud]
-    I --> J[Attach 15-Min First Response SLA Milestone]
-    I --> K[Omni-Channel Routing: Fraud & Card Security Queue]
-    K --> L[Service Console Screen Pop + Knowledge Sidebar]
-```
+##  Live Interactive Demo
+* **[Launch Live Demo](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/portals)**
+* **How to Test the 4 Triage Paths Live:**
+  1. **FCA Vulnerable Customer Override (Priority 1):** Toggle *Vulnerable Customer Flag (FCA Consumer Duty)* to **Yes** (even with a routine intent) → Bypasses AI deflection, creates a high-priority Case, and routes to *UK Vulnerable Customer Specialists Queue* with a 15-minute SLA.
+  2. **Urgent Verified Card Fraud (Priority 1):** Select `Card Lost or Stolen` + check `Verified` → Creates a Priority 1 Case, routes to *UK Fraud & Urgent Queue* with a 15-minute SLA, and instructs Agentforce to skip manual ID checks.
+  3. **Routine Self-Service Deflection (Agentforce):** Select `Update UK Postal Address` + check `Verified` → Deflects to digital self-service via SMS portal link with Agentforce guiding UK postcode verification.
+  4. **Unverified Caller Security Hold (Priority 2):** Leave `Verified` unchecked → Blocks automated account changes and routes to *UK General Servicing / ID&V Hold Queue* for step-up KBA checks.
 
 ---
 
-## 4. Consultant Documentation Repository
-* **[01-Business-Requirements/User-Stories-Backlog.md](./01-Business-Requirements/User-Stories-Backlog.md)** — Agile user stories, acceptance criteria, and UK GDPR compliance rules.
-* **[02-Solution-Architecture/Solution-Design-Doc.md](./02-Solution-Architecture/Solution-Design-Doc.md)** — Fit-Gap analysis, LWR vs. Aura decision matrix, Genesys CX Cloud integration blueprint, and security model.
-* **[03-Testing-and-Deployment/Requirement-Traceability.md](./03-Testing-and-Deployment/Requirement-Traceability.md)** — Requirement Traceability Matrix (RTM) linking business goals to build components and test cases.
-* **[03-Testing-and-Deployment/UAT-Test-Scripts.md](./03-Testing-and-Deployment/UAT-Test-Scripts.md)** — End-to-end UAT test scripts and resolved defect log (`DEF-001`).
+##  Technical & Architectural Highlights
+* **Dynamic Single-Screen Flow Architecture:** Consolidated 4 distinct triage branches into a single variable-driven outcome screen (`Dynamic Triage Result Screen`) populated via branch `Assignment` elements (`varRoutingOutcome`, `varSLATarget`, `varAgentforceBrief`), eliminating UI duplication and simplifying maintenance.
+* **LWR Experience Cloud Runtime:** Selected **Build Your Own (LWR)** over legacy Aura templates for superior load performance and modern Lightning Web Component (LWC) responsiveness.
+* **Enterprise Genesys Cloud Blueprint:** Designed around **CX Cloud from Genesys and Salesforce**, passing participant data (`IVR_Intent`, `Customer_Tier`, `Verified`, `Vulnerable_Flag`) into Salesforce to drive Omni-Channel routing and Entitlement Milestones.
+* **Permanent Zero-Cost Hosting:** Deployed on a persistent Salesforce Developer Edition org paired with GitHub Pages documentation.
+
+---
+
+## Functional Consultant Documentation & UAT Log
+
+| Deliverable | Summary | Path |
+| :--- | :--- | :--- |
+| **User Stories & Backlog** | MoSCoW-prioritised Agile user stories covering UK GDPR address updates, ID&V security, and FCA Consumer Duty overrides. | [`01-Business-Requirements/User-Stories-Backlog.md`](./01-Business-Requirements/User-Stories-Backlog.md) |
+| **Solution Design Document (SDD)** | Fit-Gap analysis, LWR vs. Aura justification, dynamic Flow refactor rationale, and Genesys CX Cloud integration architecture. | [`02-Solution-Architecture/Solution-Design-Doc.md`](./02-Solution-Architecture/Solution-Design-Doc.md) |
+| **Requirement Traceability Matrix** | End-to-end mapping from business requirements to Salesforce components and UAT scripts. | [`03-Testing-and-Deployment/Requirement-Traceability.md`](./03-Testing-and-Deployment/Requirement-Traceability.md) |
+| **UAT Test Scripts & Defect Log** | Executed test cases across all 4 triage paths plus root-cause resolution logs (`DEF-001`, `DEF-002`). | [`03-Testing-and-Deployment/UAT-Test-Scripts.md`](./03-Testing-and-Deployment/UAT-Test-Scripts.md) |
+
+### Summary of Resolved UAT Defects
+* **`DEF-001` (Merge Field Rendering):** Resolved un-parsed Flow variable string on LWR screen by binding `{!...}` resource syntax.
+* **`DEF-002` (Boolean Condition Logic):** Identified during UAT that `Urgent_Fraud` used `OR` condition logic instead of `AND`, causing verified address updates to misroute. Corrected to `All Conditions Are Met (AND)` and re-verified all 4 paths.
