@@ -1,16 +1,8 @@
-# UK Retail Banking: Genesys IVR, Agentforce & Service Cloud Portal
+IVR, Agentforce & Service Cloud Portal
 
-* **[Launch Live Interactive Demo (Zero Login Required)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/demo)**
+* **[Demo (Zero Login Required)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/demo)**
 
 ---
-<p align="left">
-  <img src="BASE_URLSalesforce-00A1E0?style=flat&logo=salesforce&logoColor=white" alt="Salesforce" />
-  <img src="BASE_URLSalesforce_Service_Cloud-00A1E0?style=flat&logo=salesforce&logoColor=white" alt="Salesforce Service Cloud" />
-  <img src="BASE_URLSalesforce_Experience_Cloud-00A1E0?style=flat&logo=salesforce&logoColor=white" alt="Salesforce Experience Cloud" />
-  <img src="BASE_URLAgentforce-00A1E0?style=flat&logo=salesforce&logoColor=white" alt="Agentforce" />
-  <img src="BASE_URLSalesforce_Flow-00A1E0?style=flat&logo=salesforce&logoColor=white" alt="Salesforce Flow" />
-</p>
-
 
 ## Executive Summary & Business Context
 
