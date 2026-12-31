@@ -3,6 +3,11 @@ IVR, Agentforce & Service Cloud Portal
 * **[Demo (Zero Login Required)](https://orgfarm-b4ad0e1abb-dev-ed.develop.my.site.com/sf/demo)**
 
 ---
+<p align="left">
+  <img src="./badges/service-cloud.svg" alt="Service Cloud" />
+  <img src="./badges/experience-cloud.svg" alt="Experience Cloud" />
+  <img src="./badges/agentforce.svg" alt="Agentforce" />
+</p>
 
 ## Executive Summary & Business Context
 
