@@ -93,4 +93,91 @@
    - Add yourself (or your demo rep) as a Queue Member for each queue.
 
 2. **Create a 15-Minute First Response SLA (Optional for Omni-Channel)**
-   - Go to **Setup** > **Entitlement Processes** > **New Entitlement Process** (Case)
+   - Go to **Setup** > **Entitlement Processes** > **New Entitlement Process** (Case) and configure a **First Response** Milestone set to **15 minutes** for Priority 1 Cases.
+
+---
+
+### Part 2: Build the Screen Flow (`UK Genesys IVR Service Triage`)
+
+1. **Create the Flow & Variables**
+   - Go to **Setup** > **Flows** > **New Flow** > **Screen Flow**.
+   - In the **Toolbox** (Manager tab), create these **Text** variables (Available for input/output as needed):
+     - `varCaseId` *(leave blank initially)*
+     - `varPriority`
+     - `varAssignedQueue`
+     - `varResolutionMessage`
+     - `varSLA`
+
+2. **Screen 1: Customer Intake Portal Menu**
+   - Add a **Picklist** (`IVR_Intent`) with two choices:
+     - `Card Lost or Stolen`
+     - `Update UK Postal Address`
+   - Add a **Checkbox** (`Verified`) labeled *Caller Verified (ID&V)*.
+   - Add a **Toggle (`flowruntime:toggle`)** (`Vulnerable_Flag`) labeled *Vulnerable Customer Flag (FCA Consumer Duty)*.
+
+3. **Add the 4-Branch Decision Element (`Evaluate_Triage_Routing`)**
+   Create four outcomes in this exact order (using **All Conditions Are Met (AND)** where multiple conditions apply—see `DEF-002`):
+   - **Outcome 1 — `FCA_Vulnerable_Override`:**
+     - `Vulnerable_Flag.value` **Equals** `True`
+   - **Outcome 2 — `Urgent_Fraud`:**
+     - `IVR_Intent` **Equals** `Card Lost or Stolen` **AND** `Verified` **Equals** `True`
+   - **Outcome 3 — `Self_Service_AI`:**
+     - `IVR_Intent` **Equals** `Update UK Postal Address` **AND** `Verified` **Equals** `True`
+   - **Default Outcome — `Unverified_IDV_Hold`:**
+     - Catches any caller where `Verified` is `False` (and not flagged vulnerable).
+
+4. **Configure Each Branch (`Queue/Outcome` → `Case Creation / Null` → `Assignment`)**
+   - **FCA Vulnerable Override:**
+     - **Create Records (`Case`):** `Priority = High` (P1), `Origin = Phone`, `OwnerId` = Vulnerable Queue ID. Store ID in `{!varCaseId}`.
+     - **Assignment:** Set `varPriority = P1 - Critical`, `varAssignedQueue = UK Vulnerable Customer Specialists Queue`, `varSLA = 15 Minutes`, and `varResolutionMessage` to the human specialist escalation message.
+   - **Urgent Fraud:**
+     - **Create Records (`Case`):** `Priority = High` (P1), `Origin = Phone`, `OwnerId` = Fraud Queue ID. Store ID in `{!varCaseId}`.
+     - **Assignment:** Set `varPriority = P1 - Critical`, `varAssignedQueue = UK Fraud & Urgent Queue`, `varSLA = 15 Minutes`, and `varResolutionMessage` instructing Agentforce to skip manual ID checks.
+   - **Self-Service AI (Deflection):**
+     - **Assignment** *(No Create Records element)*: Leave `varCaseId` as `null` (`{!$GlobalConstant.EmptyString}`), set `varPriority = P3 - Low (AI Deflected)`, `varAssignedQueue = Agentforce Digital Self-Service`, `varSLA = Instant`, and `varResolutionMessage` to the SMS portal link / UK postcode verification message.
+   - **Default Outcome (ID&V Hold):**
+     - **Create Records (`Case`):** `Priority = Medium` (P2), `Origin = Phone`, `OwnerId` = General Servicing Queue ID. Store ID in `{!varCaseId}`.
+     - **Assignment:** Set `varPriority = P2 - High`, `varAssignedQueue = UK General Servicing / ID&V Hold Queue`, `varSLA = 60 Minutes`, and `varResolutionMessage` to the step-up KBA verification message.
+
+5. **Converge into the Single `Dynamic Triage Result Screen`**
+   Connect all 4 branches to one **Screen** element:
+   - **Display Text (Core Output):** Display `{!varAssignedQueue}`, `{!varSLA}`, `{!varPriority}`, `{!$Flow.CurrentDate}`, and `{!varResolutionMessage}` (ensure `{!...}` merge syntax is used—see `DEF-001`).
+   - **Display Text (Case Created):** Show `Case ID: {!varCaseId}` with **Component Visibility**: `varCaseId` **Is Null** `False`.
+   - **Display Text ("Case Not Created" Notice):** Show *"Case Not Created — Deflected to Agentforce Self-Service"* with **Component Visibility** (AND):
+     - `varCaseId` **Is Null** `True`
+     - `varPriority` **Is Null** `False`
+   - Click **Save** > **Advanced** > set **How to Run the Flow** to **System Context Without Sharing–Access All Data** (if deploying to Guest Users) > **Activate**.
+
+---
+
+### Part 3: Host on Experience Cloud (Zero-Login Portal)
+
+1. **Create the Site**
+   - Go to **Setup** > **Digital Experiences** > **All Sites** > **New**.
+   - Choose **Build Your Own (LWR)** for the public IVR triage portal (optionally pair with an **Aura / Customer Service** site for Knowledge deflection widgets).
+
+2. **Embed the Flow**
+   - Open **Experience Builder**, drag the **Flow** component onto the page, and select **`UK Genesys IVR Service Triage`**.
+
+3. **Apply Zero-Trust Guest User Security**
+   - Go to **Setup** > **Sharing Settings** and set External **Org-Wide Defaults** for `Account`, `Contact`, `Case`, and `Asset` to **Private**.
+   - In **Experience Builder** > **Settings** > **General** > **Guest User Profile**:
+     - Under **Flow Access**, add `UK Genesys IVR Service Triage` to **Enabled Flows**.
+     - Keep direct Guest **Object Permissions** locked down (rely on the scoped System-Context Screen Flow instead).
+   - Click **Publish** in Experience Builder.
+
+---
+
+### Part 4: Guardrails & Verification
+
+1. **Add Storage & Email Protections**
+   - Create a **Before-Save Record-Triggered Flow** on `ContentVersion` to block Guest User file uploads.
+   - Disable Experience Cloud welcome emails and set **Setup** > **Deliverability** appropriately for sandbox/demo use.
+   - Create a **Scheduled Flow** (weekly) to delete test `Cases` older than 14 days where `Protected_Demo_Record__c = False`.
+
+2. **Test All 4 Scenarios**
+   - Open the published LWR site URL in an **Incognito** window and run through:
+     1. Vulnerable toggle **ON** → P1 Case created + Specialist Queue.
+     2. `Card Lost or Stolen` + `Verified` → P1 Case created + Fraud Queue.
+     3. `Update UK Postal Address` + `Verified` → **No Case Created** notice + Agentforce AI deflection message.
+     4. `Verified` **unchecked** → P2 Case created + ID&V Hold Queue.
