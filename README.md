@@ -74,3 +74,23 @@
 ### Summary of Resolved UAT Defects
 * **`DEF-001` (Merge Field Rendering):** Resolved un-parsed Flow variable string on LWR screen by binding `{!...}` resource syntax.
 * **`DEF-002` (Boolean Condition Logic):** Identified during UAT that `Urgent_Fraud` used `OR` condition logic instead of `AND`, causing verified address updates to misroute. Corrected to `All Conditions Are Met (AND)` and re-verified all 4 paths.
+
+## 🛠️ Setup & Build Guide (Step-by-Step)
+
+### Prerequisites
+- A Salesforce **Developer Edition** org or **Trailhead Playground** (System Administrator profile).
+- **Service Cloud** and **Digital Experiences** enabled.
+
+---
+
+### Part 1: Configure Queues & Entitlements (SLA Setup)
+
+1. **Create the 3 Routing Queues**
+   - Go to **Setup** > **Queues** > **New** and create the following queues for the **Case** object:
+     - `UK Vulnerable Customer Specialists Queue`
+     - `UK Fraud & Urgent Queue`
+     - `UK General Servicing / ID&V Hold Queue`
+   - Add yourself (or your demo rep) as a Queue Member for each queue.
+
+2. **Create a 15-Minute First Response SLA (Optional for Omni-Channel)**
+   - Go to **Setup** > **Entitlement Processes** > **New Entitlement Process** (Case)
