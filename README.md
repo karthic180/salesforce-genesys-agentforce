@@ -4,9 +4,9 @@ IVR, Agentforce & Service Cloud Portal
 
 ---
 <p align="left">
-  <img src="./badges/service-cloud.svg" alt="Service Cloud" />
-  <img src="./badges/experience-cloud.svg" alt="Experience Cloud" />
-  <img src="./badges/agentforce.svg" alt="Agentforce" />
+  <img src="FIX_ME/Service_Cloud-00A1E0?style=flat" alt="Service Cloud" />
+  <img src="FIX_ME/Experience_Cloud-1798C1?style=flat" alt="Experience Cloud" />
+  <img src="FIX_ME/Agentforce-032D60?style=flat" alt="Agentforce" />
 </p>
 
 ## Executive Summary & Business Context
